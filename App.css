@@ -1,0 +1,157 @@
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f4f6f9;
+  overflow-x: hidden;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+#sidebar {
+  min-width: 220px;
+  max-width: 220px;
+  background: #212529;
+  color: white;
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  z-index: 1000;
+  padding-top: 60px;
+  transition: all 0.3s;
+}
+
+#sidebar.collapsed {
+  margin-left: -220px;
+}
+
+#sidebar .nav-link {
+  color: #adb5bd;
+  font-weight: 500;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: background-color 0.2s;
+}
+
+#sidebar .nav-link:hover,
+#sidebar .nav-link.active {
+  background-color: #0dcaf0;
+  color: #212529;
+  border-radius: 6px;
+}
+
+#header {
+  height: 60px;
+  background: #0dcaf0;
+  color: #212529;
+  position: fixed;
+  top: 0;
+  left: 220px;
+  right: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  font-weight: 600;
+  z-index: 1001;
+  transition: left 0.3s;
+}
+
+#header.collapsed {
+  left: 0;
+}
+
+#sidebarCollapseBtn {
+  font-size: 1.5rem;
+  margin-right: 15px;
+  cursor: pointer;
+}
+
+#content {
+  margin-left: 220px;
+  margin-top: 60px;
+  padding: 20px;
+  transition: margin-left 0.3s;
+  flex: 1;
+  min-height: calc(100vh - 120px);
+}
+
+#content.collapsed {
+  margin-left: 0;
+}
+
+footer {
+  background: #212529;
+  color: #adb5bd;
+  text-align: center;
+  padding: 15px;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+footer a {
+  color: #0dcaf0;
+  text-decoration: none;
+}
+
+.card-home {
+  border-radius: 12px;
+  box-shadow: 0 3px 8px rgba(13, 202, 240, 0.2);
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.card-home:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(13, 202, 240, 0.4);
+}
+
+.profile-icon {
+  font-size: 4rem;
+  color: #0dcaf0;
+  margin-bottom: 20px;
+}
+
+.project-card h6 {
+  font-weight: 700;
+  color: #0dcaf0;
+  margin-bottom: 6px;
+  transition: color 0.3s ease;
+}
+
+.project-card:hover h6 {
+  color: #0a4f4f;
+  cursor: pointer;
+}
+
+.project-card:hover {
+  box-shadow: 0 8px 20px rgba(13, 202, 240, 0.4);
+  transform: translateY(-5px);
+  transition: all 0.3s ease;
+}
+
+@media (max-width: 768px) {
+  #sidebar {
+    margin-left: -220px;
+  }
+
+  #sidebar.collapsed {
+    margin-left: 0;
+  }
+
+  #header {
+    left: 0;
+  }
+
+  #header.collapsed {
+    left: 220px;
+  }
+
+  #content {
+    margin-left: 0;
+  }
+
+  #content.collapsed {
+    margin-left: 220px;
+  }
+}
